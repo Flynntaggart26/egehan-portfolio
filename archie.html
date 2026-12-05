@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Egehan Şahban on teaching friends, discovering the Feynman technique and designing an underwater study app for the YKS.">
+  <title>Learn with Archie · Egehan Şahban</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f6f4ef; color: #192f45; font: 17px/1.7 "DM Sans", Arial, sans-serif }
+    nav, main, footer { width: min(1080px, 88%); margin: auto }
+    nav, footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; font-size: 14px }
+    a { color: #184e70; text-underline-offset: 4px }
+    a:focus-visible { outline: 3px solid #397ba5; outline-offset: 4px }
+    header { position: relative; overflow: hidden; isolation: isolate; margin: 18px 0 0; padding: clamp(30px,6vw,80px); border-radius: 4px; background: linear-gradient(115deg,#12344a,#175671 70%,#3d8492); color: #fff }
+    header::after { content: ""; position: absolute; z-index: -1; inset: 0; background: repeating-radial-gradient(ellipse at 110% 140%,transparent 0 18px,#c5ecf21a 19px 20px,transparent 21px 30px); mask-image: linear-gradient(100deg,transparent 30%,black) }
+    h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.07 }
+    h1 { margin: 0; font-size: clamp(48px,8vw,100px); letter-spacing: -.06em }
+    header p { max-width: 46ch; margin: 20px 0 0; color: #e1f1f5 }
+    article { width: min(100%,66ch); margin: clamp(38px,6vw,76px) auto }
+    h2 { font-size: clamp(31px,4vw,45px); letter-spacing: -.04em; margin: 1.2em 0 .5em }
+    footer { border-top: 1px solid #becbd3 }
+    @media (prefers-reduced-motion: no-preference) { main { animation: appear .25s ease-out } @keyframes appear { from { opacity: .5; transform: translateY(5px) } } }
+    header { padding-right: 32% }
+    .mascot { position:absolute; right:3%; bottom:0; width:27%; height:auto }
+    .gallery { margin:48px 0 }
+    .gallery-heading { display:flex; align-items:baseline; justify-content:space-between; gap:16px }
+    .window { overflow:clip; background:radial-gradient(ellipse at 50% 90%,#cbdee3,transparent 68%); border-radius:16px }
+    .track { position:relative; height:clamp(265px,46vw,490px); isolation:isolate }
+    .card { position:absolute; top:44%; left:50%; width:62%; max-width:590px; padding:0; overflow:hidden; border:1px solid #a9c2ce; border-radius:12px; background:white; color:#16374f; text-align:left; cursor:pointer; transform-origin:50% 90%; transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s)); box-shadow:0 9px 22px #12334a38; filter:brightness(var(--light)); transition:transform .65s cubic-bezier(.22,.75,.24,1),filter .55s }
+    .card img { display:block; width:100%; aspect-ratio:1.85; object-fit:cover; object-position:center 22% }
+    .card strong { display:block; padding:12px 16px; font-size:clamp(14px,2vw,20px) }
+    .gallery-heading h2 { margin:0 }
+    .gallery-heading { margin-bottom:20px; flex-wrap:wrap }
+    dialog::backdrop { backdrop-filter:blur(9px) }
+    dialog[open] { animation:enter .24s ease-out }
+    @keyframes enter { from { opacity:0; transform:translateY(12px) scale(.97) } }
+    #close { float:right }
+    #detail-title { padding-right:75px }
+    #detail-copy { margin:22px auto 4px; padding-left:18px; border-left:3px solid #6ba5b4; line-height:1.75; color:#354f62 }    .control { font:inherit; font-size:14px; border:1px solid #99acb5; border-radius:24px; padding:6px 16px; color:#183e59; background:white; cursor:pointer }
+    dialog { width:min(900px,94vw); max-height:90vh; box-sizing:border-box; overflow:auto; border:0; border-radius:14px; padding:clamp(16px,3vw,32px); color:#192f45; background:#fcfbf8 }
+    dialog::backdrop { background:#0d2639bf }
+    dialog img { display:block; width:100%; height:auto; max-height:56vh; object-fit:contain; background:#eaf4f6 }
+    dialog h2 { margin:.4em 0 }
+    dialog p { max-width:70ch }
+    @media(max-width:590px){ header { padding-right:28px; padding-bottom:100px } .mascot { width:120px } }
+    @media(prefers-reduced-motion:reduce){ .card {transition-duration:.32s} dialog[open]{animation:none} }
+      .window {overflow:visible}
+    .card {width:58%}
+    dialog {border:1px solid #d2e1e6; box-shadow:0 30px 100px #09233760; border-radius:22px}
+    dialog img {border:1px solid #c9dbe2;border-radius:12px;box-sizing:border-box}
+    .viewer-nav {display:flex;gap:8px;align-items:center}
+    #count {font-size:14px;color:#456576}
+      .card {transition:transform .95s cubic-bezier(.42,0,.22,1),filter .85s ease,z-index .95s linear}
+    @media(prefers-reduced-motion:reduce){.card {transition-duration:.32s}}
+    .image-stage { position:relative; overflow:hidden; border-radius:12px }
+    .edge { position:absolute; inset-block:0; width:clamp(44px,9%,78px); border:0; background:transparent; color:#143e55; font-size:32px; cursor:pointer; isolation:isolate; text-shadow:0 1px 4px white }
+    .edge::before { content:""; position:absolute; inset:0; z-index:-1; opacity:0; background:linear-gradient(var(--direction),white,transparent); transition:opacity .2s ease }
+    .edge:hover::before,.edge:focus-visible::before {opacity:1}
+    .edge.prev {left:0;--direction:90deg}
+    .edge.next {right:0;--direction:270deg}
+    #detail-copy { font-size:clamp(18px,2vw,22px); line-height:1.58; max-width:58ch; margin:24px auto 8px; padding:2px 0 2px 20px; color:#263e50; text-wrap:pretty }
+      .story-layout {display:grid;grid-template-columns:minmax(0,66ch) minmax(210px,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin:60px auto}
+    .story-layout article {width:100%;margin:0}
+    .lemmy {text-align:center;background:#e9f1ef;border-radius:24px;padding:26px 18px;color:#193c50}
+    .lemmy img {display:block;width:min(75%,180px);height:auto;margin:auto}
+    .lemmy p {margin:14px 0 6px;color:#456576}
+    .lemmy h2 {font-size:clamp(26px,2.6vw,36px);margin:0 auto 20px;max-width:16ch}
+    .lemmy a {display:inline-block;background:#184e70;color:white;border-radius:28px;text-decoration:none;padding:10px 16px;font-size:15px}
+    .lemmy a:hover {background:#103c59}
+    @media(max-width:720px){.story-layout{grid-template-columns:1fr}.lemmy{width:min(100%,400px);box-sizing:border-box;justify-self:center}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Project navigation"><a href="index.html">← Egehan Şahban</a><a href="https://github.com/Flynntaggart26/learn-with-Archie">Source on GitHub ↗</a></nav>
+  <main>
+    <header><h1>Learn with Archie</h1><p>A free, aquarium-themed study app for students preparing for the YKS, Türkiye’s university entrance exam.</p>
+      <svg class="mascot" style="right:0;bottom:-5px" width="3840" viewBox="365 176 912 657" role="img" aria-label="Archie, the waving shark teacher"><image href="archie-assets/archie-original.png" width="1760" height="894"/></svg></header>
+    <section class="gallery" aria-labelledby="screens">
+      <div class="gallery-heading"><h2 id="screens">Inside the app</h2><div><button class="control" id="pause" type="button">Pause gallery</button></div></div>
+      <div class="window"><div class="track"></div></div>
+      <dialog aria-labelledby="detail-title"><button class="control" id="close">Close ×</button><span id="count"></span><h2 id="detail-title"></h2><div class="image-stage"><img id="detail-image" alt=""><button class="edge prev" id="back-screen" aria-label="Previous screenshot">←</button><button class="edge next" id="forward-screen" aria-label="Next screenshot">→</button></div><p id="detail-copy"></p></dialog>
+    </section>
+    <div class="story-layout"><article aria-labelledby="story">
+      <h2 id="story">Why I built Archie</h2>
+      <p>While studying for exams, I noticed that I often understood a topic better after explaining it to a friend. Sometimes I would get halfway through an explanation and have to stop. I knew the answer, but I couldn’t explain one of the steps in my own words. Working through that gap helped me understand the topic, and I found it easier to remember later.</p>
+      <p>Curious about why this kept happening, I began reading about learning through explanation. That was how I came across the Feynman technique. One part of it felt familiar: try to explain an idea simply, notice where your explanation breaks down, and revisit that part. It gave me a way to practise deliberately what I had been doing almost by accident. I built Learn with Archie so my friends and I could bring that habit into our YKS preparation and share it with other students for free.</p>
+      <h2>Why an aquarium?</h2>
+      <p>Sharks are my favourite animals, and I’ve always loved the ocean and aquariums. When I started designing Archie, I thought about the kind of place I’d want to return to during a long stretch of exam preparation. An aquarium felt like a natural choice.</p>
+      <p>I built an interactive underwater setting where students earn rewards as they study. I wanted each study session to leave a small sign of progress and give students a reason to come back for the next one.</p>
+    </article>
+    <aside class="lemmy" aria-labelledby="lemmy-question"><img src="archie-assets/lemmy.png" width="400" height="513" alt="Lemmy thinking under a cluster of question marks"><p>Lemmy is curious…</p><h2 id="lemmy-question">Which topic are you finding tricky?</h2><a href="https://github.com/Flynntaggart26/learn-with-Archie">Explore Archie on GitHub ↗</a></aside></div>
+  </main>
+  <footer><span>Egehan Şahban</span><a href="index.html">Back to portfolio ↑</a></footer>
+  <script>
+    const screens = [
+      ['quiz','Targeted practice','Archie takes the role of teacher. With Lemmy, the roles reverse: students explain a topic in their own words using the Feynman technique. When either activity reveals a gap or a misconception, questions on that topic appear here so the student can practise the specific part they missed.'],
+      ['roadmap','The exam roadmap','The roadmap covers both parts of the university entrance exam, TYT and AYT. Each subject opens into units and subtopics. Progress markers show what students have completed and where their understanding is incomplete, so they can choose exactly what to revisit.'],
+      ['planner','A personal study plan','Students can build their own schedule manually or use the planner’s tutor interface for guidance. The same plan can be viewed as a calendar or a Kanban board. Progress charts help students see how the week is going and decide where to make room for unfinished work.'],
+      ['aquarium','An aquarium to care for','Completing study plans, answering exam questions and finishing lessons earn XP, pearls and oysters. Shop chests unlock fish and corals for the aquarium. Each fish has care tasks, including feeding and keeping stress low. I wanted earning a fish to be the start of a routine: the next study session helps students care for what they have collected.'],
+      ['timer','Focus and breaks','Students choose a session length and switch between focus time, short breaks and long breaks without leaving the app. Finishing a timed session earns rewards. Planning the break alongside the work gives both a clear place in the study day.']
+    ];
+    const gallery = document.querySelector('.gallery');
+    const track = gallery.querySelector('.track');
+    const modal = gallery.querySelector('dialog');
+    const pause = document.querySelector('#pause');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let front=0, paused=false, timer;
+    function arrange(step=0){
+      front=(front+step+screens.length)%screens.length;
+      [...track.children].forEach((card,i)=>{
+        const offset=(front-i+7)%5-2, depth=Math.abs(offset);
+        card.style.setProperty('--x',offset*15+'%');
+        card.style.setProperty('--y',depth*5+'%');
+        card.style.setProperty('--r',offset*6+'deg');
+        card.style.setProperty('--s',1-depth*.09);
+        card.style.setProperty('--light',1-depth*.115);
+        card.style.zIndex=5-depth;
+      });
+    }
+    function schedule(){
+      clearInterval(timer);
+      if(!paused && !modal.open && !document.hidden) timer=setInterval(()=>arrange(1),2000);
+    }
+    function syncPause(){pause.textContent=paused?'Play gallery':'Pause gallery';schedule()}
+    paused=false;
+    reduced.onchange=()=>{paused=false;syncPause()};
+    pause.onclick=()=>{paused=!paused;syncPause()};
+    document.addEventListener('visibilitychange',schedule);
+    modal.addEventListener('close',schedule);      for(const [file,title,description] of screens){
+        const card=document.createElement('button');
+        card.className='card';
+
+        const img=document.createElement('img');
+        img.src='archie-assets/'+file+'.png';
+        img.alt='';
+        const label=document.createElement('strong');
+        label.textContent=title;
+        card.append(img,label);
+        card.onclick=()=>{
+          document.querySelector('#detail-title').textContent=title;
+          const full=document.querySelector('#detail-image');
+          full.src=img.src;
+          full.alt=title+' screen in Learn with Archie';
+          document.querySelector('#detail-copy').textContent=description;
+          selected=screens.findIndex(screen=>screen[0]===file);
+          document.querySelector("#count").textContent=(selected+1)+" / "+screens.length;
+          if(!modal.open) modal.showModal(); schedule();
+        };
+        track.append(card);
+      }
+    let selected=0;
+    function navigate(step){track.children[(selected+step+screens.length)%screens.length].click()}
+    document.querySelector('#back-screen').onclick=()=>navigate(-1);
+    document.querySelector('#forward-screen').onclick=()=>navigate(1);
+    modal.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();navigate(e.key==='ArrowLeft'?-1:1)}};
+    arrange(); syncPause();
+    document.querySelector('#close').onclick=()=>modal.close();
+    modal.onclick=e=>{if(e.target===modal){
+      const r=modal.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) modal.close();
+    }};
+  </script>
+</body>
+</html>
