@@ -104,7 +104,7 @@
     const track = gallery.querySelector('.track');
     const modal = gallery.querySelector('dialog');
     const pause = document.querySelector('#pause');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
     let front=0, paused=false, timer;
     function arrange(step=0){
       front=(front+step+screens.length)%screens.length;
@@ -123,8 +123,8 @@
       if(!paused && !modal.open && !document.hidden) timer=setInterval(()=>arrange(1),2000);
     }
     function syncPause(){pause.textContent=paused?'Play gallery':'Pause gallery';schedule()}
-    paused=false;
-    reduced.onchange=()=>{paused=false;syncPause()};
+
+    window.addEventListener('pageshow',schedule);
     pause.onclick=()=>{paused=!paused;syncPause()};
     document.addEventListener('visibilitychange',schedule);
     modal.addEventListener('close',schedule);      for(const [file,title,description] of screens){

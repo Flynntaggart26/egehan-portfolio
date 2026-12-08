@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plot · Egehan Şahban</title><link rel="stylesheet" href="project-detail.css">
+<style>
+body{background:#f6f6f0;color:#202e29}nav,main{max-width:1040px}a{color:#235849}
+header{display:grid;grid-template-columns:1.08fr 1fr;padding:0;background:#edf1e8;border-color:#cbd7cc;overflow:hidden}
+.intro{padding:clamp(26px,5vw,60px);align-self:center}.intro p{max-width:34ch}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}.source{background:#244e42}.actions a{font-size:15px}
+.geometry{position:relative;isolation:isolate;overflow:hidden;min-height:300px;background:linear-gradient(135deg,#adc6ba,#dde7da 47%,#83978b);pointer-events:none}
+.geometry i{position:absolute;display:block;aspect-ratio:1;background:linear-gradient(135deg,#edf3e7,#89978c 49%,#25322b);border-radius:50%}
+.geometry i:nth-child(1){width:80%;left:10%;top:7%;background:linear-gradient(45deg,#1e2b25,#76887c)}
+.geometry i:nth-child(2){width:45%;left:25%;top:19%}
+.geometry i:nth-child(3){width:52%;left:61%;top:-13%;border-radius:0 0 100% 0}
+.geometry i:nth-child(4){width:39%;left:-10%;bottom:5%;border-radius:0 100% 0 0}
+.geometry i:nth-child(5){width:35%;left:51%;bottom:-7%;background:radial-gradient(circle at 28% 23%,#fff,#becdc1 36%,#405548)}
+.geometry i:nth-child(6){width:22%;right:-2%;top:41%;border-radius:100% 0}
+@media(prefers-reduced-motion:no-preference){.geometry i{animation:fold 10s ease-in-out infinite alternate}.geometry i:nth-child(even){animation-direction:alternate-reverse;animation-duration:13s}.geometry i:nth-child(3n){animation-delay:-5s}}
+@keyframes fold{0%,18%{transform:translate(0,0) rotate(0)}55%,72%{transform:translate(-9%,11%) rotate(48deg)}100%{transform:translate(6%,-8%) rotate(90deg)}}
+.features{max-width:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid article{border:1px solid #ced9cf;background:#edf2ec;border-radius:15px;padding:22px}.grid article:nth-child(3n+2){background:#e6eeed}
+h3{font:26px Georgia,serif;margin:0}.grid p{margin-bottom:0}
+@media(max-width:690px){header,.grid{grid-template-columns:1fr}.geometry{min-height:210px}}
+</style></head><body>
+<nav><a href="projects.html">← My Projects</a></nav>
+<main><header><div class="intro"><h1>Plot</h1><p>A planner for the three things that matter today, with room for the ideas that turn up along the way.</p>
+<div class="actions"><a class="source" href="https://github.com/Flynntaggart26/plot/releases/latest">Download for Windows ↗</a><a href="https://github.com/Flynntaggart26/plot">Source on GitHub ↗</a></div></div>
+<div class="geometry" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+<section><h2>Why three?</h2><p>Imagine opening your planner before school and finding everything from tomorrow’s assignment to an idea for next month’s project on the same list. Which one do you start with? That question is where Plot makes a small decision for you. You can keep as many tasks as you need, but only three can be marked as must-dos at once.</p>
+<p>I wanted the rest of the day to stay flexible. If an idea comes up while you’re studying, you can save it in a couple of taps and go back to your focus session. Later, you can decide whether it deserves a place in your week.</p></section>
+<section class="features"><h2>A day with Plot</h2><div class="grid">
+<article><h3>Start with today</h3><p>Check in with your energy, choose your priorities and see where they fit on the timeline. If a task needs another day, drag it across the weekly plan.</p></article>
+<article><h3>Set aside a focus block</h3><p>Choose a work interval and a break. The timer’s rings show how the session is moving along. At the end of the week, you can look back at completed tasks and focus blocks together.</p></article>
+<article><h3>Give an idea somewhere to go</h3><p>Save a passing thought as a spark. When two notes belong together, link them by title. Backlinks let you follow the connection in either direction.</p></article>
+<article><h3>Keep your own copy</h3><p>Your plan lives in a SQLite database on your device, so you can work offline. Export a readable Markdown summary or save a JSON backup that you can restore later.</p></article>
+</div></section>
+<section><h2>Try Plot</h2><p>The Windows release includes an installer and a portable edition. The interface is in Turkish. I built Plot with Expo and React Native, and used Tauri for the desktop version.</p><div class="actions"><a class="source" href="https://github.com/Flynntaggart26/plot/releases/latest">See Windows downloads ↗</a><a href="https://github.com/Flynntaggart26">My GitHub profile ↗</a></div></section>
+</main></body></html>

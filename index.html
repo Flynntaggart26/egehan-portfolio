@@ -32,7 +32,7 @@
     @media(max-width:700px) { .hero, section { grid-template-columns: 1fr; gap: 28px } .art { aspect-ratio: 1.65 } header { padding: 16px 0 } }
     .art { position: relative }
     .art::before { content: ""; position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 25% 30%, #d4f3ef, transparent 60%), linear-gradient(135deg,#80cdc9,#69a9ca 58%,#467fa5); pointer-events: none }
-    .art canvas { position: relative }
+    .art canvas { position:absolute; inset:0; width:100%; height:100% }
     @keyframes tideLight { to { opacity: .88 } }
     @keyframes arrive { from { opacity: .35; transform: translateY(5px) } }
     @media (prefers-reduced-motion: no-preference) {
@@ -53,10 +53,41 @@
     .project-grid .helpie-card {position:relative;overflow:hidden;isolation:isolate;background:#f7f9f6;padding-right:45%}
     .helpie-card .ray {position:absolute;pointer-events:none;user-select:none;right:0;bottom:0;width:48%;height:auto;z-index:-1}
     @media(min-width:850px){.project-grid {grid-template-columns:1.18fr 1fr}}
+    header { flex-wrap:wrap; gap:12px }
+    .site-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:4px; background:#edf2f3; border:1px solid #cbd3d8; border-radius:24px }
+    .site-nav a { padding:8px 12px; border-radius:20px; text-decoration:none }
+    .site-nav a:hover,.site-nav a:focus-visible { background:#fff; color:#184e70 }
+    @media(max-width:580px){.site-nav{order:1;width:100%}.site-nav a{padding:8px}}
+
+    .project-preview{position:relative;grid-column:1/-1;height:clamp(235px,28vw,335px);display:grid;place-items:center;overflow:hidden;isolation:isolate;border-radius:18px;border:1px solid #afcbd8;background:linear-gradient(130deg,#deeff2,#b1d5e4)}
+    .preview-pair{position:absolute;inset:-30% -12%;transform:rotate(-8deg);opacity:.79;filter:blur(.4px);pointer-events:none}.preview-stream{position:absolute;top:50%;width:100%;transform:translateY(-50%)}.preview-group{padding-bottom:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .preview-group>div{padding:16px;background:linear-gradient(135deg,#fff,#d3edf7);border:1px solid #aacdd7;border-radius:12px;box-shadow:0 5px 12px #113c5620}
+    .preview-pair strong{display:block;font:22px Georgia,serif;color:#16435a}.preview-pair small{display:block;font:12px/1.4 Arial,sans-serif;margin-top:6px}
+    @media(max-width:620px){.preview-group{grid-template-columns:repeat(3,1fr)}.preview-pair{inset:-25% -20%}.preview-pair strong{font-size:17px}}
+    .project-preview>a{position:relative;margin:0;padding:11px 20px;border-radius:24px;background:#194e70;color:white;text-decoration:none;font-size:15px;box-shadow:0 5px 16px #174b6924}
+
+    @keyframes card-current{from{transform:translateY(-75%)}to{transform:translateY(-25%)}}
+    .preview-stream.loop{animation:card-current 20s linear infinite}
+    @media(prefers-reduced-motion:reduce){.preview-stream.loop{animation-duration:40s}}
+    .project-preview:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#b8d9e8ed);pointer-events:none}
+    .project-preview>a{align-self:end;margin-bottom:20px;z-index:1;display:inline-flex;align-items:center;gap:18px;padding:9px 10px 9px 21px;background:#103f5c;font-weight:600;border:1px solid #fff9;box-shadow:0 6px 18px #153e5733}
+    .project-preview>a span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff24}
+    .project-preview>a:hover{background:#1a5777}
+    #home{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding-block:18px}
+    #home>a{justify-self:end;text-decoration:none;padding:9px 15px;border:1px solid #bbccd5;border-radius:24px}
+    .site-nav{background:linear-gradient(120deg,#f1f6f7,#dceaf0);border-color:#bdcfd8}
+    .site-nav [aria-current]{background:#19465f;color:white;box-shadow:0 2px 5px #25485d20}
+    @media(max-width:580px){#home{grid-template-columns:1fr auto}.site-nav{grid-column:1/-1;grid-row:2}.site-nav a{flex:1;text-align:center}#home>a{grid-column:2;grid-row:1}}
+
   </style>
 </head>
 <body>
-  <header><span class="mark" aria-label="Egehan Şahban">eş</span><a href="https://github.com/Flynntaggart26">GitHub ↗</a></header>
+  <header id="home"><span class="mark" aria-label="Egehan Şahban">eş</span>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Homepage</a><a href="projects.html">My Projects</a><a href="activities.html">My Activities</a>
+    </nav>
+    <a href="https://github.com/Flynntaggart26">GitHub ↗</a>
+  </header>
   <main>
     <div class="hero">
       <div>
@@ -69,12 +100,14 @@
       <div class="art"><canvas id="landscape" aria-hidden="true"></canvas><button id="wave-toggle" type="button" aria-controls="landscape">Play waves</button></div>
     </div>
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">My Projects</h2>
+      <h2 id="projects-title">My Top Projects</h2>
       <div class="project-grid">
         <article class="archie-card"><img class="peek" src="archie-assets/archie-peeking.png" width="452" height="522" alt=""><h3>Learn with Archie</h3><p>A free study app for Türkiye’s university entrance exam. Students practise explaining ideas in their own words and earn rewards for their aquarium.</p><a href="archie.html">Explore Learn with Archie →</a></article>
-        <article class="helpie-card"><img class="ray" src="archie-assets/helpie-ray.png" width="213" height="177" alt=""><h3>Helpie</h3><p>I’m building a campus assistant for the university I’ll attend.<br>My goal is to help students find their way when they have a question and don’t know where to start.</p><a href="https://github.com/Flynntaggart26/helpie">Follow Helpie’s development ↗</a></article>
+        <article class="helpie-card"><img class="ray" src="archie-assets/helpie-ray.png" width="213" height="177" alt=""><h3>Helpie</h3><p>I’m building a campus assistant for the university I’ll attend.<br>My goal is to help students find their way when they have a question and don’t know where to start.</p><a href="helpie.html">Explore Helpie →</a></article>
+        <div class="project-preview"><div class="preview-pair" aria-hidden="true"><div class="preview-stream"><div class="preview-group"><div><strong>Denizli Guide</strong><small>Discover 26 places with bilingual audio and an offline route planner.</small></div><div><strong>Plot</strong><small>Keep daily priorities, focus sessions and notes together on your phone.</small></div><div><strong>Calorie Tracker</strong><small>A browser-based food and nutrient journal with weekly charts.</small></div><div><strong>Drum Academy</strong><small>A bilingual drumming course with a playable practice kit.</small></div><div><strong>Vocabulary Bank</strong><small>Practise 120 advanced English words with spaced repetition for the YDT exam.</small></div><div><strong>Context Vocab Saver</strong><small>Save a word together with the sentence where you found it, then quiz yourself later.</small></div><div><strong>SAT Vocab</strong><small>Work through 500 SAT words in twenty days and track mastery offline.</small></div><div><strong>Desmos SAT Guide</strong><small>Explore worked examples, calculator inputs and timed drills for SAT Math.</small></div><div><strong>nanoGPT Playground</strong><small>Explore a character-level transformer built with NumPy and a live browser playground.</small></div><div><strong>DiveLedger</strong><small>Track dive gear, service history and pre-dive checks in a bilingual offline log.</small></div><div><strong>AI Agents Learning</strong><small>Learn how agents work through guides and runnable Python and JavaScript examples.</small></div><div><strong>How to Learn AI</strong><small>Follow a study roadmap with university courses, books and hands-on projects.</small></div><div><strong>Learn RAG</strong><small>Build a retrieval-augmented generation application with LangChain, FAISS and Streamlit.</small></div><div><strong>U.S. Scholarship Guide</strong><small>Compare college costs, earnings and financial aid options for international students.</small></div></div></div></div><a href="projects.html">See more of my projects <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
+
     <section id="why-ai" aria-labelledby="why-title">
       <h2 id="why-title">Why I want<br>to study AI</h2>
       <div><p>Building Archie has given me a question I want to explore through AI: how can a study tool explain something in a way that helps a student take the next step on their own?</p>
@@ -83,6 +116,21 @@
   </main>
   <footer><span>Egehan Şahban</span><a href="https://github.com/Flynntaggart26">More work on GitHub ↗</a></footer>
   <script>
+    const stream = document.querySelector('.preview-stream');
+    const group = stream.firstElementChild;
+    const originalCards = Array.from(group.children);
+    const mobileGrid = matchMedia('(max-width:620px)');
+    function fillPreview() {
+      const columns = mobileGrid.matches ? 3 : 4;
+      group.replaceChildren(...originalCards);
+      const missing = (columns - originalCards.length % columns) % columns;
+      for (let i = 0; i < missing; i++) group.appendChild(originalCards[i].cloneNode(true));
+      stream.replaceChildren(group, group.cloneNode(true));
+    }
+    fillPreview();
+    if (mobileGrid.addEventListener) mobileGrid.addEventListener('change', fillPreview);
+    else mobileGrid.addListener(fillPreview);
+    stream.classList.add('loop');
     const canvas = document.querySelector('#landscape');
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const toggle = document.querySelector('#wave-toggle');
@@ -135,7 +183,7 @@
         ctx.stroke();
       }
     }
-    
+
     function animate(time) {
       if (playing && time - previous >= 32) {
         drawLandscape(time);
@@ -144,7 +192,10 @@
       frame = requestAnimationFrame(animate);
     }
     drawLandscape();
-    motion.addEventListener('change', () => setPlaying(!motion.matches));
+    if (window.ResizeObserver) new ResizeObserver(() => drawLandscape()).observe(canvas.parentElement);
+    window.addEventListener('pageshow', () => { drawLandscape(); setPlaying(playing); });
+    if (motion.addEventListener) motion.addEventListener('change', () => setPlaying(!motion.matches));
+    else if (motion.addListener) motion.addListener(() => setPlaying(!motion.matches));
     let departure;
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href]');

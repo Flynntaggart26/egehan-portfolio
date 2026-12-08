@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denizli Guide · Egehan Şahban</title>
+  <link rel="stylesheet" href="project-detail.css">
+  <style>
+    nav,main{max-width:1050px}
+    header{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden;background:#e7f4f6}
+    .intro{align-self:center;padding:clamp(24px,4vw,52px)}
+    header img{display:block;width:100%;height:100%;min-height:280px;object-fit:cover}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .source{font-size:15px;font-weight:600}.secondary{background:#c9e4ee;color:#123e59}
+    .source:hover{background:#116780;color:white}
+    section{max-width:none}.story{max-width:66ch;margin:48px auto}
+
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .cards article{padding:clamp(21px,3vw,34px);border:1px solid #356c9c;border-radius:22px;background:linear-gradient(135deg,#126cdb 0%,#2057c7 52%,#193fa7 100%);color:#fff}
+    .cards h3{font:600 clamp(23px,3vw,32px)/1.12 Arial,sans-serif;letter-spacing:-.045em;margin:0}
+    .cards p{margin:12px 0 0;max-width:52ch;line-height:1.55}
+    .cards .audio{position:relative;isolation:isolate;overflow:hidden;grid-column:1/-1;background:linear-gradient(125deg,#3275a3,#143963)}
+    .audio img{position:absolute;z-index:-1;inset:0 0 0 auto;width:48%;height:100%;object-fit:contain;opacity:.48;mix-blend-mode:luminosity;mask-image:linear-gradient(to right,transparent,#000 30%);pointer-events:none}
+    .audio>div{max-width:62%}
+    @media(max-width:480px){.audio>div{max-width:78%}.audio img{opacity:.24;object-fit:cover;object-position:left}}
+    .cards .audio p{max-width:41ch}
+    .bus a{display:inline-block;margin-top:18px;padding:8px 14px;border-radius:24px;background:white;color:#163c8d;font-weight:600;font-size:14px;text-decoration:none}
+    .bus a:focus-visible{outline:3px solid white;outline-offset:4px}
+    .phrase em{color:inherit}
+    @media(max-width:620px){.cards{grid-template-columns:1fr}}
+    @media(max-width:680px){header{grid-template-columns:1fr}header img{height:auto;min-height:0;max-height:260px}}
+  </style>
+</head>
+<body>
+<nav><a href="projects.html">← My Projects</a></nav>
+<main>
+  <header>
+    <div class="intro"><h1>Denizli Guide</h1><p>An offline field guide to my hometown, from the terraces of Pamukkale to the food on our family table.</p>
+      <div class="actions"><a class="source" href="https://flynntaggart26.github.io/denizli-guide/">Open the guide ↗</a><a class="source secondary" href="https://github.com/Flynntaggart26/denizli-guide">View source ↗</a></div>
+    </div>
+    <img src="pamukkale-terraces.png" alt="Turquoise pools spill over white travertine terraces at Pamukkale, with the Denizli valley beyond.">
+  </header>
+  <section class="story"><h2>A question at Hierapolis</h2>
+    <p>I grew up walking the terraces at Pamukkale. During my eleventh-grade summer break, a visitor stopped me at the ancient theatre in Hierapolis and asked me about the place. I knew my way around, but I couldn’t answer their questions. Building this guide gave me a reason to learn the stories behind the places I thought I knew.</p>
+    <p>My grandfather ran a restaurant in Denizli, so I wanted food to have a place on the map too. A visitor can listen to the story of an ancient city, find a dolmuş for the next stop, and look up what goes into a local dish before ordering it. I made the guide free and designed it to work offline after the first visit, so a weak signal wouldn’t interrupt the day.</p>
+    <a href="https://egehansahban.blogspot.com/2026/09/why-i-built-offline-guide-for-my.html">Read my full story on Blogger ↗</a>
+  </section>
+  <section id="inside-the-guide"><h2>Inside the guide</h2><div class="cards">
+    <article class="audio"><div><h3>Listen as you explore</h3><p>Stand above the pools at Pamukkale or take a seat in the theatre at Hierapolis. Each of the guide’s 26 stops has a story you can listen to offline in Turkish or English.</p></div><img src="denizli-rooster.png" width="435" height="431" alt="Denizli rooster statue with a red comb and green tail feathers"></article>
+    <article><h3>Map out your days</h3><p>Pick the places you want to see and arrange them into a one-to-five-day itinerary. Compare routes on foot, by car or by dolmuş, then share the plan with a friend.</p></article>
+    <article class="bus"><h3>Which bus goes there?</h3><p>Look up the bus numbers for your destination in the guide. Before you leave, check departure times and live bus locations on the city’s transport portal.</p><a href="https://ulasim.denizli.bel.tr/">Check Denizli buses ↗</a></article>
+    <article class="food"><h3>Eat like a local</h3><p>Get to know twelve regional specialities, from tandır kebab to Tavas baklava. See what goes into each dish, where to try it and roughly what to budget.</p></article>
+    <article class="allergy"><h3>Before you order</h3><p>Read the ingredient and allergen notes for each dish. Buldan walnut sucuk, for example, is a local sweet made with walnuts. A bilingual allergy card helps you explain your allergy and ask the restaurant about its own recipe.</p></article>
+    <article><h3>What will the day cost?</h3><p>Use the guide’s approximate prices to sketch out a daily budget. Compare your estimate in Turkish lira, euros or US dollars, then export it as a spreadsheet-friendly CSV.</p></article>
+    <article class="phrase"><h3>Find the words in Turkish</h3><p>Look up everyday English words and phrases in Turkish when you need directions or want to talk to someone at the market. Even a simple <em lang="tr">teşekkür ederim</em> goes a long way.</p></article>
+  </div></section>
+</main></body></html>
