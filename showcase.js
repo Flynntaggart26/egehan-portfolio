@@ -73,6 +73,7 @@ allCards.forEach(card => {
     const media=sheet.querySelector('.sheet-media');
     media.textContent='';
     media.dataset.art = card.dataset.art || '';
+    if (card.dataset.art === 'weekly-plan') media.append(document.querySelector('#weekly-plan').content.cloneNode(true));
     // Optional per-project artwork: data-image and data-image-position on the project card.
     if(card.dataset.image){
       media.style.setProperty('--image-position', card.dataset.imagePosition || 'center');

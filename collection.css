@@ -118,3 +118,9 @@ article p{margin-bottom:0}.activity{max-width:720px}.activity p{margin-bottom:20
   right:8%; top:50%; transform:translateY(-50%); border-radius:50%;
   background:var(--travel-pie); box-shadow:0 0 0 10px #e0f6ff19,0 0 0 11px #e0f6ff42;
 }
+.sheet-media[data-art="weekly-plan"]{display:grid;align-items:center;justify-items:end;padding-right:5%}
+.plan-paper{width:min(88%,320px);padding:20px;border-radius:12px;background:#f0fbff;color:#22465c;transform:rotate(-4deg);box-shadow:0 12px 30px #092a4133;font:15px/1.6 Arial,sans-serif}
+.plan-paper b{font:26px Georgia,serif}
+.plan-paper table{width:100%;border-collapse:collapse;margin-top:14px}
+.plan-paper th,.plan-paper td{text-align:left;padding:5px;border-bottom:1px solid #bed1dc}
+@media(max-width:540px){.sheet-media[data-art="weekly-plan"]{opacity:.22}}
