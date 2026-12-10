@@ -109,3 +109,15 @@ article p{margin-bottom:0}.activity{max-width:720px}.activity p{margin-bottom:20
 .projects-page .category-bubbles{padding:10px clamp(8px,2vw,24px);background:linear-gradient(145deg,#ffffff59,#f2f9ff26);border:1px solid #ffffffc9;border-radius:24px;box-shadow:0 8px 30px #204d6417;backdrop-filter:blur(12px)}
 .projects-page .category-bubbles button{border-color:transparent}
 .category-bubbles button span{font-family:"Segoe UI Symbol",sans-serif;font-size:23px;box-shadow:inset 0 1px 2px white,0 2px 5px #173c501a}
+/* 2025 college travel shares: bus 45%, car 20%, bicycle 25%, walking 10%. */
+[data-art="travel-pie"] {
+  --travel-pie: conic-gradient(from -90deg, #8de0ed 0 44.8%, #eefaff 44.8% 45%, #368ab4 45% 64.8%, #eefaff 64.8% 65%, #60b6c5 65% 89.8%, #eefaff 89.8% 90%, #bcd9f3 90% 99.8%, #eefaff 99.8%);
+}
+.cover[data-art="travel-pie"]::before {
+  width:44%; right:-5%; bottom:-7%; background:var(--travel-pie); opacity:.66;
+}
+.sheet-media[data-art="travel-pie"]::after {
+  content:""; position:absolute; width:min(62%,300px); aspect-ratio:1;
+  right:8%; top:50%; transform:translateY(-50%); border-radius:50%;
+  background:var(--travel-pie); box-shadow:0 0 0 10px #e0f6ff19,0 0 0 11px #e0f6ff42;
+}

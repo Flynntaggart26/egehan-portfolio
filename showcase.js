@@ -72,6 +72,7 @@ allCards.forEach(card => {
     sheet.querySelector('p').textContent=card.dataset.description;
     const media=sheet.querySelector('.sheet-media');
     media.textContent='';
+    media.dataset.art = card.dataset.art || '';
     // Optional per-project artwork: data-image and data-image-position on the project card.
     if(card.dataset.image){
       media.style.setProperty('--image-position', card.dataset.imagePosition || 'center');
