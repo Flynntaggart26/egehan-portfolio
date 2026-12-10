@@ -1,19 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IELTS Writing Mastery · Egehan Şahban</title><link rel="stylesheet" href="project-detail.css">
 <style>
-header{background:#e2ecea}header p{max-width:54ch;margin-bottom:22px}figure{margin:22px 0;padding:clamp(18px,4vw,34px);border:1px solid #b6cfcb;border-radius:18px;background:#fff}figcaption{font-weight:bold}.legend{font-size:14px;color:#254c53}.bar{background:#235a70;color:white;width:var(--w);min-width:2em;border-radius:0 4px 4px 0;text-align:right;padding-right:7px;line-height:1.5;margin:3px 0}.later{background:#407769}.group{margin-top:16px}.group strong{font-size:15px}
-</style></head><body><nav><a href="projects.html">← My Projects</a></nav><main>
+header{background:#e2ecea}header p{max-width:54ch;margin-bottom:22px}figure{margin:24px 0;padding:clamp(16px,4vw,32px);background:white;border:1px solid #bac6cb}
+figcaption{font-weight:bold;text-align:center}
+.key{display:flex;justify-content:center;gap:20px;font-size:14px}.key span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:#234c67}.key span+span:before,.pair b+b{background:repeating-linear-gradient(135deg,#afc3cc 0 4px,#eef3f5 4px 7px)}
+.graph{display:grid;grid-template-columns:2em 1fr;grid-template-rows:180px auto;margin:24px 0 6px;font:14px Arial,sans-serif}
+.ticks{display:flex;flex-direction:column;justify-content:space-between;align-items:end;margin:-.5em 7px -.5em 0}
+.plot,.labels{display:grid;grid-template-columns:repeat(4,1fr)}
+.plot{border-left:1px solid #82929a;border-bottom:1px solid #82929a;background:repeating-linear-gradient(to top,transparent 0 calc(20% - 1px),#d7dfe3 calc(20% - 1px) 20%)}
+.pair{display:flex;align-items:end;justify-content:center;gap:2px}.pair b{width:26%;max-width:30px;height:var(--height);background:#234c67;border:1px solid #476171}
+.labels{grid-column:2;text-align:center;padding-top:8px}
+textarea{display:block;width:100%;min-height:240px;resize:vertical;margin-top:8px;padding:16px;font:inherit;line-height:1.6;border:1px solid #84999d;border-radius:8px;color:inherit}
+details{margin:16px 0 28px}summary{cursor:pointer;width:fit-content;background:#194e70;color:white;padding:9px 17px;border-radius:22px}
+details[open] .closed,details:not([open]) .opened{display:none}</style></head><body><nav><a href="projects.html">← My Projects</a></nav><main>
 <header><h1>IELTS Writing Mastery</h1><p>A workbook for IELTS Academic Writing Task 1. Practise finding the main comparison in a chart, then choose the figures that support it.</p><a class="source" href="https://flynntaggart26.github.io/ielts-writing-task1-masterclass/">Open the workbook ↗</a></header>
 <section><h2>From a chart to an overview</h2><p>The workbook pairs fourteen tasks across seven formats, including maps, processes and mixed charts. Each exercise brings the prompt, data, model response and commentary together. You can try a first draft, compare how the model groups its details, then practise under the simulator’s twenty-minute timer.</p>
-<h2>Try a bar chart</h2><p>The chart shows how students usually travelled to one college in 2015 and 2025. Summarise the main features and make comparisons where relevant.</p>
-<figure><figcaption>Usual journey to college · share of students (%)</figcaption><p class="legend">Illustrative data. In each pair, the upper bar shows 2015 and the lower bar shows 2025. All bars use the same 0–50% scale.</p>
-<div class="group"><strong>Bus</strong><div class="bar" style="--w:70%">35</div><div class="bar later" style="--w:90%">45</div></div>
-<div class="group"><strong>Car</strong><div class="bar" style="--w:80%">40</div><div class="bar later" style="--w:40%">20</div></div>
-<div class="group"><strong>Bicycle</strong><div class="bar" style="--w:20%">10</div><div class="bar later" style="--w:50%">25</div></div>
-<div class="group"><strong>Walking</strong><div class="bar" style="--w:30%">15</div><div class="bar later" style="--w:20%">10</div></div></figure>
+<h2>Academic Writing Task 1</h2><p>Spend about 20 minutes on this task. Write at least 150 words.</p>
+<p><strong>The bar chart below shows how students usually travelled to one college in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</strong></p>
+<figure><figcaption>Usual mode of travel to college<br><small>Percentage of students · illustrative data</small></figcaption>
+<p class="key"><span>2015</span><span>2025</span></p>
+<div class="graph" role="img" aria-label="Percentage of students in 2015 and 2025 respectively: bus 35 and 45, car 40 and 20, bicycle 10 and 25, walking 15 and 10.">
+<div class="ticks"><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+<div class="plot"><div class="pair"><b style="--height:70%"></b><b style="--height:90%"></b></div><div class="pair"><b style="--height:80%"></b><b style="--height:40%"></b></div><div class="pair"><b style="--height:20%"></b><b style="--height:50%"></b></div><div class="pair"><b style="--height:30%"></b><b style="--height:20%"></b></div></div>
+<div class="labels"><span>Bus</span><span>Car</span><span>Bicycle</span><span>Walking</span></div></div></figure>
+<label for="answer"><strong>Your response</strong></label><textarea id="answer" lang="en" placeholder="Write your report here…"></textarea>
+<small id="words">0 words</small>
+<details><summary><span class="closed">See example</span><span class="opened">Hide example</span></summary>
 <h2>Model response</h2><p><em>Original practice answer aimed at Band 8.5–9. It has not been examiner-scored.</em></p>
 <p>The bar chart compares the proportions of students using four different means of travel to reach a college in 2015 and 2025.</p>
 <p>Overall, the car was the most common means of transport at the beginning of the period, but the bus had taken its place by 2025. Cycling also gained ground, overtaking both walking and travel by car to become the second most popular option.</p>
 <p>In 2015, two in five students usually travelled by car, giving it a five-percentage-point lead over the bus. Together, these two modes accounted for three quarters of all journeys. By 2025, the share for cars had halved to 20%, while that for buses had risen to 45%. The gap between them had therefore widened to 25 points, this time in favour of the bus.</p>
 <p>Among the remaining students, walking was initially more common than cycling, at 15% and 10% respectively. A decade later, only one in ten students walked to college, whereas a quarter cycled. Cycling thus recorded the largest increase of any category, at 15 percentage points.</p>
-<a href="https://github.com/Flynntaggart26/ielts-writing-task1-masterclass">View the workbook on GitHub ↗</a></section></main></body></html>
+</details><a href="https://github.com/Flynntaggart26/ielts-writing-task1-masterclass">View the workbook on GitHub ↗</a></section></main><script>
+const answer = document.querySelector('#answer');
+const draftKey = 'ielts-college-travel-draft';
+try { answer.value = localStorage.getItem(draftKey) || ''; } catch {}
+function countWords() {
+  const count = (answer.value.match(/\S+/g) || []).length;
+  document.querySelector('#words').textContent = count + (count === 1 ? ' word' : ' words');
+}
+answer.addEventListener('input', () => {
+  countWords();
+  try { localStorage.setItem(draftKey, answer.value); } catch {}
+});
+countWords();
+</script></body></html>
