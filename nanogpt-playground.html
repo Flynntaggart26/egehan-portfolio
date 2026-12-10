@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nanoGPT Playground · Egehan Şahban</title>
+<link rel="stylesheet" href="project-detail.css">
+<style>
+header{background:linear-gradient(90deg,#081d32 10%,#0a233bed 47%,#0a233b70),url("project-art/nanogpt-playground.png") center/cover;color:#f2faff}
+header p{max-width:36ch;margin-bottom:22px}header .source{background:#dcf7ff;color:#143649}
+code{font-size:.95em;color:#154967;background:#e3eef1;padding:.1em .3em;border-radius:4px}
+</style></head>
+<body><nav><a href="projects.html">← My Projects</a></nav><main>
+<header><h1>nanoGPT Playground</h1><p>Give a small language model the opening of a scene and watch it write the next line, one character at a time.</p><a class="source" href="https://flynntaggart26.github.io/nanogpt-playground/">Open the playground ↗</a></header>
+<section><h2>What comes after “ROME”?</h2>
+<p>If you’ve seen Romeo’s name a few times, you might guess that the next letter is an O. That little prediction is a way into this project. During training, the model sees short passages from Shakespeare’s plays and assigns a probability to each possible next character. The text provides the answer. Each time the model gives the actual character a low probability, that error helps guide an adjustment to its weights.</p>
+<p>In the playground, try typing <code>ROMEO:</code>. The trained model uses those characters to pick what comes next. It adds its choice to the passage and repeats. Even a space or a line break is a prediction. That helps explain how the output can look like dialogue on the page while the speech itself takes an odd turn.</p>
+<h2>Try the same opening twice</h2>
+<p>Generate a passage at a low temperature, then start again with the same opening and raise the temperature. At the lower setting, the most likely characters tend to win. At the higher setting, less likely choices get more of a chance. Listen to the rhythm of the two passages as you read them aloud.</p>
+<h2>From training to the browser</h2>
+<p>The training code uses Python and NumPy. Once training finishes, the learned weights can be exported and loaded by JavaScript. That lets the browser generate text locally. The playground also includes an attention map showing how much weight an attention head gives earlier characters in the passage.</p>
+<a href="https://github.com/Flynntaggart26/nanogpt-playground">Explore the code and training results on GitHub ↗</a></section></main></body></html>
