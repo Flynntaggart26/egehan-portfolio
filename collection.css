@@ -113,9 +113,6 @@ article p{margin-bottom:0}.activity{max-width:720px}.activity p{margin-bottom:20
 [data-art="travel-pie"] {
   --travel-pie: conic-gradient(from -90deg, #8de0ed 0 44.8%, #eefaff 44.8% 45%, #368ab4 45% 64.8%, #eefaff 64.8% 65%, #60b6c5 65% 89.8%, #eefaff 89.8% 90%, #bcd9f3 90% 99.8%, #eefaff 99.8%);
 }
-.cover[data-art="travel-pie"]::before {
-  width:44%; right:-5%; bottom:-7%; background:var(--travel-pie); opacity:.66;
-}
 .sheet-media[data-art="travel-pie"]::after {
   content:""; position:absolute; width:min(62%,300px); aspect-ratio:1;
   right:8%; top:50%; transform:translateY(-50%); border-radius:50%;
