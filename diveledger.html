@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiveLedger · Egehan Şahban</title>
+<link rel="stylesheet" href="project-detail.css">
+<style>
+body{background:#f0f6f7;color:#102f40}
+main,nav{width:min(90%,1060px)}
+nav{display:flex;justify-content:space-between}
+header{min-height:350px;display:grid;align-content:end;border:0;color:white;background:linear-gradient(90deg,#052738f5,#083548cb 45%,#082d4320),url("project-art/diveledger.png") center 48%/cover}
+header p{max-width:35ch}
+section{max-width:none}
+.intro{max-width:66ch}
+.instrument{padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(160px,1fr);align-items:center;gap:34px;background:#092e40;color:#e7faf9;border-radius:22px}
+.instrument h2,.facts h2{margin:0 0 16px}
+.instrument a{color:#98eddf}
+.instrument label{display:block;font-weight:600}
+.instrument input{display:block;width:100%;margin:16px 0;accent-color:#68ead3}
+.dial{width:min(100%,220px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;justify-self:center;background:conic-gradient(#68ead3 var(--oxygen,32%),#24536a 0)}
+.dial output{width:81%;height:81%;border-radius:50%;background:#092e40;display:grid;place-content:center;text-align:center;font:48px Georgia,serif}
+.dial small{font:15px Arial,sans-serif;color:#9cddd9}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.notes article{padding:22px;background:#fff;border:1px solid #c3dadf;border-radius:15px}
+.notes h3{margin:0;font:24px Georgia,serif}
+@media(max-width:700px){.instrument,.notes{grid-template-columns:1fr}.dial{width:170px}}
+</style>
+</head><body>
+<nav><a href="projects.html">← My Projects</a><a href="https://github.com/Flynntaggart26/dive-ledger">Source on GitHub ↗</a></nav>
+<main><header><h1>DiveLedger</h1><p>A bilingual, offline log for dive equipment, service history and pre-dive checks.</p></header>
+<section class="intro"><h2>Before the gear bag closes</h2><p>When was this regulator last serviced? It’s a simple question, but the answer belongs with the piece of equipment it describes. DiveLedger keeps those records together. You can look back at the service history of your gear and go through your pre-dive checks even when you’re away from an internet connection.</p></section>
+<section class="instrument" aria-labelledby="mix-title"><div><h2 id="mix-title">Inside a nitrox mix</h2><p>The number in EAN32 tells you the oxygen percentage. Move the slider to see how much of the circle that fraction occupies.</p>
+<label for="mix">Simulated oxygen fraction (%)</label><input type="range" id="mix" min="21" max="40" value="32">
+<p>This is a composition demo. Checking an actual cylinder requires a calibrated oxygen analyzer. <a href="https://dan.org/alert-diver/article/when-gas-goes-bad/">About oxygen sensors ↗</a></p></div>
+<div class="dial"><output for="mix"><span id="fraction">32%</span><small>Oxygen · O₂</small></output></div></section>
+<section class="facts"><h2>Ocean field notes</h2><div class="notes">
+<article><h3>A faster soundtrack</h3><p>Sound travels roughly 1,500 metres in one second underwater. In air, it covers about 340 metres in the same time.</p><a href="https://oceanservice.noaa.gov/facts/sound.html">Sound at sea · NOAA ↗</a></article>
+<article><h3>Where daylight fades</h3><p>Most of the ocean’s sunlit zone sits in the top 200 metres. In clear water a little light can reach much farther, even as deep as 1,000 metres.</p><a href="https://oceanservice.noaa.gov/facts/light_travel.html">Ocean light · NOAA ↗</a></article>
+<article><h3>Why all the blue?</h3><p>Water absorbs red wavelengths of sunlight more readily than blue ones. Suspended particles can change the colour you see from the surface.</p><a href="https://oceanservice.noaa.gov/facts/oceanblue.html">Ocean colour · NOAA ↗</a></article>
+</div></section></main>
+<script>
+const mix = document.querySelector('#mix');
+const dial = document.querySelector('.dial');
+const fraction = document.querySelector('#fraction');
+function updateMix() {
+  const percent = mix.value + '%';
+  dial.style.setProperty('--oxygen', percent);
+  fraction.textContent = percent;
+  mix.setAttribute('aria-valuetext', percent + ' oxygen');
+}
+mix.addEventListener('input', updateMix);
+updateMix();
+</script></body></html>

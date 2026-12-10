@@ -1,5 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calorie Tracker · Egehan Şahban</title><link rel="stylesheet" href="project-detail.css"></head>
-<body><nav><a href="projects.html">← My Projects</a></nav><main><header><h1>Calorie Tracker</h1><p>A browser-based food and nutrient journal with weekly charts.</p></header>
-<section><h2>Inside the project</h2><p>Explore a catalogue of more than 120 foods, record meals and water, and review nutrient summaries over the week. The tracker runs in a single HTML file.</p><a class="source" href="https://github.com/Flynntaggart26/calorie-tracker">View source on GitHub ↗</a></section></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calorie Tracker · Egehan Şahban</title>
+<link rel="stylesheet" href="project-detail.css">
+<style>
+nav,main{max-width:1040px}
+header{min-height:340px;display:grid;align-content:end;color:#fff;background:linear-gradient(90deg,#101224 4%,#111429eb 31%,#1215283d 80%),url("project-art/calorie-dashboard.png") right center/cover;border-radius:22px}
+header p{max-width:34ch}
+figure{margin:0;padding:clamp(20px,4vw,40px);border-radius:20px;background:#191b2b;color:#f5f4ff;font-variant-numeric:tabular-nums}
+figure h2{margin:0}figcaption{color:#c7c7dc;margin:10px 0 24px}
+.food{display:grid;grid-template-columns:1fr auto;gap:6px;margin:18px 0}
+.food i{grid-column:span 2;height:9px;border-radius:10px;background:linear-gradient(to right,#aaa2ff var(--bar),#34354b var(--bar))}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+</style></head>
+<body><nav><a href="projects.html">← My Projects</a></nav><main>
+<header><h1>Calorie Tracker</h1><p>A food journal I built to see what goes into a meal, from the ingredients on my plate to the chart on my screen.</p></header>
+<section><h2>Learning to show up</h2>
+<p>When school reopened after lockdown, I used to watch the football games from the side. I wanted to join in, but I could already picture missing the ball and everyone seeing it. By the time I finished middle school, I was tired of letting that moment play out in my head. In September of ninth grade, I started training with a coach.</p>
+<p>One thing I remember especially well is going for coffee with him. He encouraged me to talk to people at the gym, something I found harder than some of the exercises. Over time I got comfortable being the person in the room who still had something to learn. Years later I played drums on a street in Warsaw. The kid standing beside that football pitch would have had a hard time believing that.</p>
+<p>I recognise a little of that experience when I sit down to write code. If a chart gives me a strange result, I can start with one ingredient, check the amount I entered and follow it through the calculation. Being willing to start small helped me in the gym. It also gave me a way into a project like this one.</p></section>
+<section><h2>What goes into a bowl?</h2>
+<p>Take a bowl of yogurt with a sliced banana. In the tracker I can look up each ingredient, enter its weight and add both to breakfast. The app keeps the individual entries, so I can see where the figures came from. If I make the same bowl with a different amount of yogurt tomorrow, I can change that one quantity and see how the chart responds.</p>
+<p>The food catalogue covers 13 categories and records twelve values for each food, including fibre, calcium and iron. I can also save a dish of my own, log water, or look back through the week. I kept the main journal in one HTML file. Entries stay in the browser where I made them, and I can export a day as a CSV when I want to work with the numbers myself.</p></section>
+<section><figure><h2>Three foods, one scale</h2><figcaption>Approximate energy in 100 g of each food. Each bar uses the same 100 kcal scale.</figcaption>
+<div class="food" style="--bar:52%">Apple <b>52 kcal</b><i></i></div>
+<div class="food" style="--bar:61%">Plain whole-milk yogurt <b>61 kcal</b><i></i></div>
+<div class="food" style="--bar:89%">Banana <b>89 kcal</b><i></i></div></figure></section>
+<section class="links"><a class="source" href="https://flynntaggart26.github.io/calorie-tracker/">Open Calorie Tracker ↗</a><a href="https://github.com/Flynntaggart26/calorie-tracker">View source on GitHub ↗</a><a href="https://egehansahban.blogspot.com/2026/10/apex-adaptation-resilience.html">Read my story on Blogger ↗</a></section></main></body></html>

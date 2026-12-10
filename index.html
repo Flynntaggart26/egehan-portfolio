@@ -122,10 +122,12 @@
     const mobileGrid = matchMedia('(max-width:620px)');
     function fillPreview() {
       const columns = mobileGrid.matches ? 3 : 4;
-      group.replaceChildren(...originalCards);
+      group.textContent = '';
+      originalCards.forEach(card => group.appendChild(card));
       const missing = (columns - originalCards.length % columns) % columns;
       for (let i = 0; i < missing; i++) group.appendChild(originalCards[i].cloneNode(true));
-      stream.replaceChildren(group, group.cloneNode(true));
+      stream.textContent = '';
+      stream.append(group, group.cloneNode(true));
     }
     fillPreview();
     if (mobileGrid.addEventListener) mobileGrid.addEventListener('change', fillPreview);

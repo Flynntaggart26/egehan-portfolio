@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulary Bank · Egehan Şahban</title><link rel="stylesheet" href="project-detail.css">
+<style>
+body{background:#f1f7fc;color:#123554}main,nav{max-width:1080px}
+header{display:grid;align-content:end;min-height:clamp(320px,44vw,490px);padding:clamp(24px,5vw,56px);border:0;color:white;background:linear-gradient(90deg,#092c4cf5,#103655d6 42%,#15456a29),url("project-art/vocabulary-bank-demo.png") center 44%/cover}
+header p{max-width:34ch}section{max-width:none}section p{max-width:68ch}
+.practice{padding:clamp(20px,4vw,40px);border-radius:24px;background:#e2effa;text-align:center}.practice h2{margin-top:0}.practice p{margin-inline:auto}
+.practice button{cursor:pointer;font:inherit;border:0}
+.flash{display:block;width:min(100%,420px);min-height:205px;margin:16px auto;padding:24px;border-radius:20px;background:linear-gradient(135deg,#134e80,#3276b7);color:white;box-shadow:0 9px 0 -4px #adcbe2}
+.flash strong{display:block;font:clamp(30px,5vw,48px) Georgia,serif}.flash span{display:block;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.flash.turned{animation:flip .42s ease-out}@keyframes flip{from{transform:perspective(800px) rotateY(-65deg);opacity:.45}}}
+.practice [hidden]{display:none}</style></head><body><nav><a href="projects.html">← My Projects</a></nav>
+<main><header><div><h1>Vocabulary Bank</h1><p>An English–Turkish study deck for the YDT. Read a word, try to recall its meaning, then see how it works in a sentence.</p></div></header>
+<section class="practice"><h2>Practise three words</h2>
+<button class="source" id="start">Try flashcards</button>
+<div id="session" hidden><p id="count"></p><button class="flash" id="flash"><strong></strong><span></span></button>
+<button class="source" id="advance" hidden>Next card →</button></div>
+<div id="done" hidden><p>You’ve reviewed all three words.</p><a class="source" href="https://github.com/Flynntaggart26/Vocabulary-bank">See more on GitHub ↗</a></div>
+</section>
+<section><h2>Inside the deck</h2><p>It’s easy to recognise an English word when its translation is right beside it. The harder part is remembering it on your own. That’s why the flashcards give you a moment to type the Turkish meaning before you turn them over. If a word takes a few tries, your review grade helps decide when it comes back.</p>
+<p>The bank includes 120 B2–C1 words across four groups. You can look up an unfamiliar word, read its definition in English and compare the example sentence with its Turkish translation. Once a word feels familiar, try the gap-fill quiz. Choosing a word that fits a whole sentence is a different test from remembering its translation.</p>
+<h2>How a word finds its way back</h2><p>After revealing a word, choose Again, Hard, Good or Easy. Again brings it back for another look tomorrow. A word you remember comfortably can wait longer. When you return, Due First pulls together the cards ready for another attempt.</p><p>To run the full app, download the repository and open its <code>index.html</code> in your browser. Start with the cards due for review or choose a category. The app saves your review intervals on that device. Its README explains the four review grades, the vocabulary groups and how to practise missed quiz questions.</p>
+<a class="source" href="https://github.com/Flynntaggart26/Vocabulary-bank#readme">Read the full README on GitHub ↗</a></section></main><script src="vocabulary-practice.js"></script></body></html>

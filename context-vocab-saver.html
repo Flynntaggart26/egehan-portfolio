@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Context Vocab Saver · Egehan Şahban</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#252c42;font:17px/1.65 Arial,sans-serif}main,nav{width:min(90%,1060px);margin:auto}nav{padding:22px 0;display:flex;justify-content:space-between;border-bottom:1px solid #c9c4b8}a{color:#314671;text-underline-offset:4px}header{padding:clamp(35px,6vw,76px) 0;display:grid;grid-template-columns:3fr 2fr;gap:6%;align-items:center}h1,h2,blockquote,.reading{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(52px,8vw,100px);line-height:.94;letter-spacing:-.06em;margin:0}header p{max-width:42ch}blockquote{margin:0;border-left:3px solid #e2bd45;padding:14px 0 14px 24px;font-size:clamp(22px,3vw,34px);line-height:1.3}blockquote a{display:block;margin-top:12px;font:14px Arial,sans-serif}h2{font-size:32px;line-height:1.15;margin:0 0 18px}.desk{border:1px solid #cfc9bd;background:#fffdf6;border-radius:12px;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}.paper,aside{padding:clamp(20px,4vw,44px)}aside{background:#253048;color:#f7f3e7}aside h2{font-size:24px}.reading{font-size:clamp(20px,2.5vw,29px);line-height:1.6}.word{font:inherit;background:#ffe9a2;color:inherit;border:0;border-bottom:2px solid #b79121;padding:0 2px;cursor:pointer}.word[aria-pressed=true]{background:#ffd05d}.action{background:#ffda72;color:#212b40;border:0;padding:10px 18px;border-radius:7px;font:600 15px Arial,sans-serif;cursor:pointer}.action:disabled{opacity:.55;cursor:default}.note{border-top:1px solid #657083;padding:14px 0}.note h3{margin:0;font:26px Georgia,serif}.note p{margin:6px 0}.note details{color:#ffe29b}.note summary{cursor:pointer}.story{max-width:65ch;margin:64px auto}.story h2{margin-top:40px}:focus-visible{outline:3px solid #468ce0;outline-offset:3px}@media(max-width:690px){header,.desk{grid-template-columns:1fr}header{gap:20px}}
+</style></head><body>
+<nav><a href="projects.html">← My Projects</a><a href="https://github.com/Flynntaggart26/context-vocab-saver">GitHub repository ↗</a></nav>
+<main><header><div><h1>Context<br>Vocab Saver</h1><p>A browser extension that keeps an English word, the sentence you found it in and a link back to the page.</p></div>
+<blockquote>“I wanted to capture that moment. The word, the sentence it lived in, and the source where I found it.”<a href="https://egehansahban.blogspot.com/2026/10/two-clicks-one-word-how-i-stopped.html?m=1">Egehan Şahban · Read the story ↗</a></blockquote></header>
+<section class="desk" aria-label="Interactive vocabulary demo"><div class="paper"><h2>Try it in the margin</h2><p>Select a highlighted word, then save its sentence to your notebook.</p>
+<p class="reading"><span>The instructions were <button class="word" aria-pressed="false" data-meaning="belirsiz, birden çok anlama gelen">ambiguous</button>, so I asked for an example.</span> <span>A quick sketch helped me <button class="word" aria-pressed="false" data-meaning="kavramak, anlamak">grasp</button> what the writer meant.</span> <span>When I read the paragraph again, I noticed a <button class="word" aria-pressed="false" data-meaning="ince, kolay fark edilmeyen">subtle</button> difference between the two ideas.</span></p>
+<button id="save" class="action" disabled>Save word</button></div>
+<aside><h2>Your notebook</h2><p id="status" role="status">Your saved words will appear here.</p><div id="notes"></div></aside></section>
+<section class="story"><h2>The sentence I kept losing</h2><p>While preparing for the SAT and IELTS, I’d stop halfway through an article to look up a word. The translation usually got me through that paragraph. A few days later I’d meet the same word again and reach for the same tab. Sometimes I could remember the article better than the translation. That gave me an idea for what to save.</p>
+<p>In the extension, I double-click the word where I’m reading and press Save. Later I can open my collection and find the sentence exactly as I read it. If I want the rest of the argument, the original page is there too.</p>
+<h2>Reading it again from memory</h2><p>When a review comes due, the extension gives me the English definition and a gap in the original sentence. I type the Turkish meaning. A missed word comes around again during practice. A correct answer schedules it for review in thirty days.</p><p>The collection lives in the browser. I can search it, back it up as JSON and turn on a reminder for words that are due. The repository includes the Chrome developer-mode installation steps and explains how the built-in glossary and optional translation lookup work.</p>
+<a href="https://github.com/Flynntaggart26/context-vocab-saver#readme">Explore the extension and installation guide ↗</a></section></main>
+<script>
+const words = document.querySelectorAll('.word');
+const save = document.querySelector('#save');
+const saved = new Set();
+let selected;
+for (const word of words) {
+  word.onclick = () => {
+    selected = word;
+    for (const item of words) item.setAttribute('aria-pressed', String(item === word));
+    save.disabled = saved.has(word);
+    save.textContent = save.disabled ? 'Already saved' : 'Save “' + word.textContent + '”';
+  };
+}
+save.onclick = () => {
+  if (!selected || saved.has(selected)) return;
+  saved.add(selected);
+  const note = document.createElement('article');
+  note.className = 'note';
+  const title = document.createElement('h3');
+  title.textContent = selected.textContent;
+  const sentence = document.createElement('p');
+  sentence.textContent = selected.parentElement.textContent;
+  const reveal = document.createElement('details');
+  const prompt = document.createElement('summary');
+  prompt.textContent = 'Reveal meaning';
+  const meaning = document.createElement('p');
+  meaning.lang = 'tr';
+  meaning.textContent = selected.dataset.meaning;
+  reveal.append(prompt, meaning);
+  note.append(title, sentence, reveal);
+  document.querySelector('#notes').prepend(note);
+  document.querySelector('#status').textContent = saved.size + ' of 3 words saved';
+  save.disabled = true;
+  save.textContent = 'Saved';
+  prompt.focus();
+};
+</script></body></html>

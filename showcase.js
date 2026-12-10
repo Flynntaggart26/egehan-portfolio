@@ -1,5 +1,6 @@
 const deck = document.querySelector('.deck');
-const cards = Array.from(deck.children);
+const allCards = Array.from(deck.children);
+let cards = allCards;
 const sheet = document.querySelector('.project-sheet');
 const counter = document.querySelector('.deck-nav output');
 const arrows = document.querySelectorAll('.deck-nav button');
@@ -7,6 +8,7 @@ let current = 0;
 
 deck.classList.add('wheel');
 function select(index) {
+  sheet.hidden = true;
   current = (index + cards.length) % cards.length;
   cards.forEach((card, i) => {
     const half = Math.floor(cards.length / 2);
@@ -21,11 +23,23 @@ function select(index) {
     card.style.zIndex = 4 - Math.min(depth, 3);
     card.style.opacity = depth > 2 ? 0 : 1 - depth * .19;
     card.inert = depth > 2;
+    card.style.pointerEvents = depth > 2 ? 'none' : '';
     card.tabIndex = depth ? -1 : 0;
     card.querySelector('span').textContent = depth ? 'Select project' : 'View details →';
   });
   counter.value = (current + 1) + ' / ' + cards.length;
 }
+const bubbles = document.querySelectorAll('.category-bubbles button');
+function filterProjects(category) {
+  cards = allCards.filter(card => !category || card.querySelector('small').textContent === category);
+  allCards.forEach(card => { card.hidden = !cards.includes(card); });
+  bubbles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
+  select(0);
+}
+bubbles.forEach(button => {
+  button.onclick = () => filterProjects(button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.category);
+  button.ondblclick = () => filterProjects('');
+});
 select(0);
 arrows[0].onclick = () => select(current-1);
 arrows[1].onclick = () => select(current+1);
@@ -47,42 +61,42 @@ deck.addEventListener('touchend', e => {
   }
   touchStart=null;
 }, {passive:false});
-cards.forEach((card,i) => {
+allCards.forEach(card => {
   card.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !sheet.showModal) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (i !== current) { select(i); card.focus({preventScroll:true}); return; }
+    const i = cards.indexOf(card);
+    if (i !== current) { select(i); card.focus({preventScroll:true}); }
     sheet.querySelector('small').textContent=card.querySelector('small').textContent;
     sheet.querySelector('h2').textContent=card.querySelector('strong').textContent;
     sheet.querySelector('p').textContent=card.dataset.description;
     const media=sheet.querySelector('.sheet-media');
-    media.replaceChildren();
+    media.textContent='';
+    // Optional per-project artwork: data-image and data-image-position on the project card.
     if(card.dataset.image){
+      media.style.setProperty('--image-position', card.dataset.imagePosition || 'center');
       const image=new Image();
-      image.alt=card.dataset.alt || '';
+      image.alt='';
+      if (card.dataset.layout === 'aligned') image.classList.add('aligned-art');
       image.src=card.dataset.image;
       media.append(image);
     }
     const link=sheet.querySelector('.sheet-link');
     link.href=card.href;
     link.textContent=card.getAttribute('href').startsWith('https:')?'Open GitHub repository ↗':'Explore project →';
-    const origin = card.getBoundingClientRect();
-    sheet.showModal();
-    if (sheet.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      sheet.getAnimations().forEach(animation => animation.cancel());
-      const target = sheet.getBoundingClientRect();
-      const dx = origin.left + origin.width / 2 - target.left - target.width / 2;
-      const dy = origin.top + origin.height / 2 - target.top - target.height / 2;
-      const scale = Math.min(.8, origin.width / target.width);
-      sheet.animate([
-        {transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: .3},
-        {transform: 'translate(0, 0) scale(1)', opacity: 1}
-      ], {duration: 850, easing: 'cubic-bezier(.22,.68,.22,1)'});
+    sheet.hidden = false;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (sheet.animate) {
+      if (sheet.getAnimations) sheet.getAnimations().forEach(animation => animation.cancel());
+      sheet.animate([{opacity:0, transform:reduced ? 'none' : 'translateY(72px) scale(.94)'},{opacity:1, transform:'none'}], {duration:reduced ? 180 : 1300, easing:'cubic-bezier(.22,.65,.28,1)'});
     }
+    sheet.querySelector('button').focus({preventScroll:true});
+    sheet.scrollIntoView({block:'nearest',behavior:'auto'});
   };
 });
-sheet.onclick = event => {
-  if(event.target!==sheet)return;
-  const bounds=sheet.getBoundingClientRect();
-  if(event.clientX<bounds.left || event.clientX>bounds.right || event.clientY<bounds.top || event.clientY>bounds.bottom)sheet.close();
-};
+function closePreview() {
+  sheet.hidden = true;
+  cards[current].focus();
+}
+sheet.querySelector('button').onclick = closePreview;
+sheet.onkeydown = event => { if (event.key === 'Escape') closePreview(); };
