@@ -16,7 +16,7 @@
   padding: 3px;
   border: 1px solid #7297af;
   border-radius: 24px;
-  background: linear-gradient(100deg, #093bd6, #0079ce 57%, #009ba8);
+  background: linear-gradient(100deg, #34749a, #5792b1 57%, #87b8ca);
   box-shadow: none;
 }
 #home .site-nav a, #home > a {
@@ -30,7 +30,7 @@
 }
 #home .site-nav a {
   display: grid; justify-items: center; gap: 2px; min-width: 70px;
-  padding: 5px 12px; font-size: 11px; line-height: 1.2; color: white;
+  padding: 5px 12px; font-size: 11px; line-height: 1.2; color: white; text-shadow: 0 1px 2px #183e59;
 }
 #home .site-nav svg { width: 19px; height: 19px; fill: none; stroke: white; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #home .site-nav a:hover { background: #ffffff24; }
