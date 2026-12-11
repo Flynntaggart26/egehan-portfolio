@@ -79,6 +79,18 @@
     .site-nav [aria-current]{background:#19465f;color:white;box-shadow:0 2px 5px #25485d20}
     @media(max-width:580px){#home{grid-template-columns:1fr auto}.site-nav{grid-column:1/-1;grid-row:2}.site-nav a{flex:1;text-align:center}#home>a{grid-column:2;grid-row:1}}
 
+    .dispatch{display:block;border-top:4px double #586d79}
+    .dispatch-line{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #8fa1a9;padding-bottom:12px;margin-bottom:26px}
+    .dispatch-line small,.dispatch-kicker{font:600 12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#406176}
+    .dispatch-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+    .dispatch h3{font:normal clamp(28px,3vw,44px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:10px 0 15px}
+    .dispatch img{display:block;width:100%;height:clamp(160px,23vw,275px);object-fit:cover;object-position:center 44%;margin-bottom:18px}
+    .dispatch-side{border-left:1px solid #bcc8ca;padding-left:clamp(18px,3vw,40px)}
+    .dispatch-side article+article{border-top:1px solid #bcc8ca;margin-top:23px;padding-top:21px}
+    .dispatch blockquote{font:italic 20px/1.45 Georgia,serif;margin:16px 0;color:#264f66}
+    .dispatch a{display:inline-block;margin:4px 14px 4px 0}
+    @media(max-width:700px){.dispatch-grid{grid-template-columns:1fr}.dispatch-side{border:0;border-top:1px solid #bcc8ca;padding:20px 0 0}.dispatch-line{align-items:center}}
+    @media(prefers-reduced-motion:no-preference){.dispatch .in-print{animation:dispatch-rise .7s ease-out both}@keyframes dispatch-rise{from{transform:translateY(12px);opacity:.65}to{transform:none;opacity:1}}}
   </style>
 </head>
 <body>
@@ -108,6 +120,29 @@
       </div>
     </section>
 
+    <section class="dispatch" aria-labelledby="dispatch-title">
+      <div class="dispatch-line"><h2 id="dispatch-title">Field notes</h2><small>By Egehan Şahban</small></div>
+      <div class="dispatch-grid">
+        <article>
+          <img src="project-art/diveledger.png" alt="Scuba divers swimming over a reef" loading="lazy">
+          <span class="dispatch-kicker">Outside the screen</span>
+          <h3>From shark encyclopedias to a two-star diving certificate</h3>
+          <p>As a kid I could spend hours looking at drawings of sharks. Years later, on a helmet dive in Antalya, I watched nurse sharks swim past me. I still remember how curious they seemed. I’ve since earned my two-star diving certificate.</p>
+          <blockquote>“They were just as curious about me as I was about them, gliding effortlessly around me.”</blockquote>
+          <a href="https://egehansahban.blogspot.com/2026/10/depth-zero-aquarium-dive.html">Read Depth Zero ↗</a>
+          <a href="activities.html">My activities →</a>
+        </article>
+        <div class="dispatch-side">
+          <article><span class="dispatch-kicker">On my desk</span><h3>Building Helpie, learning NLP</h3>
+          <p>I’m working on Helpie, my Windows desktop assistant. Alongside it, I’m setting up a natural language processing system to learn how it works. One question I want to explore is what happens when two people ask for the same thing in completely different words.</p>
+          <a href="helpie.html">Explore Helpie →</a></article>
+          <article><span class="dispatch-kicker">From my journal</span><h3>The Apex Adaptation</h3>
+          <p>I used to sit out football games at school. In ninth grade I started training, and some of the moments that stayed with me happened outside the gym, over coffee with my coach.</p>
+          <blockquote>“My trainer became far more than just a fitness coach; he was a mentor and an older brother.”</blockquote>
+          <a href="https://egehansahban.blogspot.com/2026/10/apex-adaptation-resilience.html">Read The Apex Adaptation ↗</a></article>
+        </div>
+      </div>
+    </section>
     <section id="why-ai" aria-labelledby="why-title">
       <h2 id="why-title">Why I want<br>to study AI</h2>
       <div><p>Building Archie has given me a question I want to explore through AI: how can a study tool explain something in a way that helps a student take the next step on their own?</p>
@@ -212,5 +247,17 @@
     });
     window.addEventListener('resize', () => drawLandscape());
   </script>
-</body>
+<script>
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-print');
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('.dispatch article').forEach(article => observer.observe(article));
+}
+</script></body>
 </html>
