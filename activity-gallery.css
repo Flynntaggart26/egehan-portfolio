@@ -25,7 +25,7 @@ body {
   inset: -12% 4%;
   transform: rotate(-5deg);
 }
-.photo-track { animation: gallery-descent 38s linear infinite; }
+.photo-track { will-change: transform; }
 .photo-group {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -36,21 +36,12 @@ body {
   display: block;
   width: 100%;
   height: clamp(115px, 22vh, 190px);
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 9px;
 }
 @media (max-width: 700px) {
   .photo-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@keyframes gallery-descent {
-  from { transform: translateY(-50%); }
-  to { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo-track { animation-play-state: paused; }
-}
-.photo-wall[data-playback="running"] .photo-track { animation-play-state: running; }
-.photo-wall[data-playback="paused"] .photo-track { animation-play-state: paused; }
 #gallery-motion {
   margin: 0 0 18px; padding: 7px 14px; border-radius: 20px; border: 1px solid #809fb1;
   background: #edf7fc; color: #204760; cursor: pointer;

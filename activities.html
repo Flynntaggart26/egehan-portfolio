@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Activities · Egehan Şahban</title><link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="activity-gallery.css"><link rel="stylesheet" href="site-navigation.css"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Activities · Egehan Şahban</title><link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="activity-gallery.css?v=uniform-flow"><link rel="stylesheet" href="site-navigation.css"></head><body>
 <header id="home"><span class="mark" aria-label="Egehan Şahban">eş</span>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="index.html"><span aria-hidden="true">🏠</span>Home</a><a href="projects.html"><span aria-hidden="true">📁</span>Projects</a><a aria-current="page" href="activities.html"><span aria-hidden="true">🧭</span>Activities</a>
@@ -82,13 +82,34 @@
 </div></div></div></div></main><script>
 const motion = document.querySelector("#gallery-motion");
 const gallery = document.querySelector(".photo-wall");
+const track = gallery.querySelector(".photo-track");
+const group = track.firstElementChild;
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
-function setPlayback(playing) {
-  gallery.dataset.playback = playing ? "running" : "paused";
-  motion.textContent = playing ? "Pause photos" : "Play photos";
+let playing = true;
+let offset = 0;
+let previousTime;
+let frame;
+function advance(time) {
+  const height = group.offsetHeight;
+  const elapsed = previousTime === undefined ? 0 : Math.min(time - previousTime, 100);
+  previousTime = time;
+  if (height) {
+    offset = (offset + elapsed * (preference.matches ? 0.032 : 0.075)) % height;
+    track.style.transform = "translate3d(0," + (offset - height) + "px,0)";
+  }
+  frame = requestAnimationFrame(advance);
 }
-setPlayback(!preference.matches);
+function updatePlayback() {
+  cancelAnimationFrame(frame);
+  previousTime = undefined;
+  motion.textContent = playing ? "Pause photos" : "Play photos";
+  if (playing && !document.hidden) frame = requestAnimationFrame(advance);
+}
 motion.hidden = false;
-motion.addEventListener("click", () => setPlayback(gallery.dataset.playback !== "running"));
-preference.addEventListener("change", () => setPlayback(!preference.matches));
+motion.addEventListener("click", () => {
+  playing = !playing;
+  updatePlayback();
+});
+document.addEventListener("visibilitychange", updatePlayback);
+updatePlayback();
 </script></body></html>
