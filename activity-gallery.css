@@ -22,26 +22,29 @@ body {
 }
 .photo-angle {
   position: absolute;
-  inset: -8% -4%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  transform: rotate(-6deg);
+  inset: -12% 4%;
+  transform: rotate(-5deg);
 }
-.photo-track, .photo-group { display: flex; width: max-content; flex: none; }
-.photo-track { animation: gallery-slide 43s linear infinite; }
-.photo-track:nth-child(2) { animation-duration: 49s; animation-direction: reverse; animation-delay: -12s; }
-.photo-track:nth-child(3) { animation-delay: -22s; }
-.photo-group { gap: 10px; padding-right: 10px; }
+.photo-track { animation: gallery-descent 38s linear infinite; }
+.photo-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 10px;
+}
 .photo-group img {
-  height: clamp(98px, 22vh, 194px);
-  width: auto;
-  flex: none;
+  display: block;
+  width: 100%;
+  height: clamp(115px, 22vh, 190px);
+  object-fit: contain;
   border-radius: 9px;
 }
-@keyframes gallery-slide {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+@media (max-width: 700px) {
+  .photo-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@keyframes gallery-descent {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .photo-track { animation-play-state: paused; }
