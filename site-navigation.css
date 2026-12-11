@@ -16,7 +16,7 @@
   padding: 3px;
   border: 1px solid #7297af;
   border-radius: 24px;
-  background: #daebf5;
+  background: linear-gradient(110deg, #24699ee6, #175381e8 58%, #143e69ec); backdrop-filter: blur(12px);
   box-shadow: none;
 }
 #home .site-nav a, #home > a {
@@ -28,8 +28,13 @@
   white-space: nowrap;
   border-radius: 20px;
 }
-#home .site-nav a:hover { background: #c7dfef; }
-#home .site-nav [aria-current="page"] { background: #245777; color: white; box-shadow: none; }
+#home .site-nav a {
+  display: grid; justify-items: center; gap: 2px; min-width: 70px;
+  padding: 5px 12px; font-size: 11px; line-height: 1.2; color: white;
+}
+#home .site-nav a span { font-size: 17px; line-height: 21px; }
+#home .site-nav a:hover { background: #ffffff24; }
+#home .site-nav [aria-current="page"] { background: #e6f5ff; color: #183e5c; box-shadow: none; }
 #home > a { justify-self: end; border: 1px solid #7297af; background: #e9f4fb; }
 #home a:focus-visible { outline: 2px solid #135887; outline-offset: 2px; }
 @media (max-width: 620px) {
